@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Starting Soon</title>
+
+<style>
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0f1e, #111827);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #00b4ff;
+}
+
+.container {
+  text-align: center;
+}
+
+h1 {
+  font-size: 64px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+#timer {
+  font-size: 48px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>STARTING SOON</h1>
+    <div id="timer">05:00</div>
+  </div>
+
+<script>
+let time = 600; // 10 minutos
+
+function updateTimer() {
+  const minutes = String(Math.floor(time / 60)).padStart(2, '0');
+  const seconds = String(time % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `${minutes}:${seconds}`;
+
+  if (time > 0) {
+    time--;
+  }
+}
+
+setInterval(updateTimer, 1000);
+</script>
+</body>
+</html>
